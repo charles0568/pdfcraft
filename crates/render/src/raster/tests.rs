@@ -9939,6 +9939,9 @@ fn an_averaged_down_soft_mask_follows_its_samples_and_its_drawn_size() {
     assert_eq!(decodes, 9, "the full mask decoded once");
 }
 
+// Small text is drawn fitted to the pixel grid (#730).
+mod hinted_text;
+
 // ICC profiles whose stream dictionaries are the same (vendored hayro-interpret patch 48).
 mod icc_profile_cache;
 

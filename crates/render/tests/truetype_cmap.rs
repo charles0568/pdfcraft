@@ -99,7 +99,10 @@ fn render_codes(font_bytes: Vec<u8>, flags: i64, encoding: Option<Object>, to_un
     let rendered = PageRenderer::new(Arc::new(pdf_bytes), RenderConfig::default()).render(RenderRequest {
         page: 0,
         kind: RequestKind::Pixels,
-        scale: 1.0,
+        // These tests compare which glyph is drawn. Past 2 pixels per point it is drawn unfitted
+        // (#730); at screen sizes the same outline is fitted differently in a font whose cmap a
+        // test removed, as the hinter picks a glyph's script from it.
+        scale: 3.0,
         ..Default::default()
     });
     assert!(rendered.error.is_none(), "render failed: {:?}", rendered.error);

@@ -459,6 +459,7 @@ fn render_page<'a>(
                     offset: [t.x as f32, t.y as f32],
                     background,
                     color_replacement,
+                    hint_text: true,
                     ..Default::default()
                 }
             }
@@ -484,6 +485,7 @@ fn render_page<'a>(
                     offset: [0.0, 0.0],
                     background,
                     color_replacement,
+                    hint_text: true,
                     ..Default::default()
                 }
             }
